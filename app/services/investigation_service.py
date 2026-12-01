@@ -75,7 +75,14 @@ def update_investigation_status(
     status: str,
 ) -> bool:
 
-    if status not in ("running", "completed", "failed"):
+    allowed_statuses = (
+        "running",
+        "completed",
+        "incomplete",
+        "failed",
+    )
+
+    if status not in allowed_statuses:
         raise ValueError("Invalid investigation status")
 
     with engine.begin() as connection:
