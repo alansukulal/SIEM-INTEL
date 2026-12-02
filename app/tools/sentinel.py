@@ -185,6 +185,11 @@ class SentinelClient:
 
         if not response.tables:
             return []
+        logger.info(
+        "Sentinel response: status=%s, tables=%d",
+        response.status,
+        len(response.tables or []),
+    )
 
         rows = []
 
@@ -198,6 +203,11 @@ class SentinelClient:
                 dict(zip(column_names, row))
                 for row in table.rows
             )
+            logger.info(
+            "Sentinel query completed: returned_rows=%d, query=%s",
+            len(rows),
+            kql[:500],
+        )
 
         return rows
 
